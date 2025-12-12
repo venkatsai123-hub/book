@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - BOOK YOUR STYLE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <section class="confirmation">
+        <div class="glass-card confirmation-card">
+            <div class="confirmation-icon">✓</div>
+            <h1>Booking Confirmed!</h1>
+            <p>Your appointment has been booked successfully.</p>
+
+            <div class="booking-id" id="bookingId">Loading...</div>
+
+            <div class="confirmation-details" id="bookingDetails">
+                <div class="row">
+                    <span class="label">Salon</span>
+                    <span class="value" id="detailSalon">-</span>
+                </div>
+                <div class="row">
+                    <span class="label">Service</span>
+                    <span class="value" id="detailService">-</span>
+                </div>
+                <div class="row">
+                    <span class="label">Date</span>
+                    <span class="value" id="detailDate">-</span>
+                </div>
+                <div class="row">
+                    <span class="label">Time</span>
+                    <span class="value" id="detailTime">-</span>
+                </div>
+                <div class="row">
+                    <span class="label">Amount</span>
+                    <span class="value" id="detailAmount">-</span>
+                </div>
+                <div class="row">
+                    <span class="label">Payment</span>
+                    <span class="value" id="detailPayment">-</span>
+                </div>
+            </div>
+
+            <!-- Payment section - changes based on payment method -->
+            <div id="paymentCash" class="pay-notice">
+                <span>💵</span>
+                <span>Please pay ₹<span id="payAmount">0</span> at the salon</span>
+            </div>
+
+            <div id="paymentUPI" class="upi-payment" style="display: none;">
+                <div class="upi-header">
+                    <span>📱</span>
+                    <span>Pay using UPI</span>
+                </div>
+                <div class="upi-qr" id="upiQR">
+                    <!-- QR Code placeholder -->
+                    <div class="qr-placeholder">
+                        <img id="qrImage" src="" alt="UPI QR Code" style="display: none;">
+                        <div id="qrFallback" class="qr-fallback">
+                            <div class="qr-icon">📲</div>
+                            <p>Scan with any UPI app</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="upi-details">
+                    <p>Amount: <strong>₹<span id="upiAmount">0</span></strong></p>
+                    <p id="upiIdDisplay" style="display: none;">UPI ID: <strong id="upiId"></strong></p>
+                    <a id="upiLink" href="#" class="btn btn-upi" style="display: none;">
+                        Open UPI App
+                    </a>
+                </div>
+                <p class="upi-note">You can also pay at the salon if preferred</p>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 24px;">
+                <a href="/salons.html" class="btn btn-primary">Book Another</a>
+                <a href="/" class="btn btn-secondary">Go Home</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const bookingId = params.get('id');
+
+            if (!bookingId) {
+                window.location.href = '/salons.html';
+                return;
+            }
+
+            // Try to get booking from localStorage first
+            const storedBooking = localStorage.getItem('lastBooking');
+            if (storedBooking) {
+                const booking = JSON.parse(storedBooking);
+                displayBooking(booking);
+                localStorage.removeItem('lastBooking');
+            } else {
+                // Fetch from API
+                fetch(`/api/bookings/${bookingId}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.booking) {
+                            displayBooking(data.booking);
+                        }
+                    })
+                    .catch(err => console.error(err));
+            }
+
+            function displayBooking(booking) {
+                document.getElementById('bookingId').textContent = `#${String(booking.id).padStart(6, '0')}`;
+                document.getElementById('detailSalon').textContent = booking.salon_name;
+                document.getElementById('detailService').textContent = booking.service_name;
+                document.getElementById('detailDate').textContent = formatDate(booking.date);
+                document.getElementById('detailTime').textContent = `${formatTime(booking.start_time)} - ${formatTime(booking.end_time)}`;
+                document.getElementById('detailAmount').textContent = `₹${booking.service_price}`;
+
+                // Show payment method
+                const paymentMethodText = booking.payment_method === 'upi' ? 'UPI Payment' : 'Pay at Salon';
+                document.getElementById('detailPayment').textContent = paymentMethodText;
+
+                // Show appropriate payment section
+                if (booking.payment_method === 'upi') {
+                    document.getElementById('paymentCash').style.display = 'none';
+                    document.getElementById('paymentUPI').style.display = 'block';
+                    document.getElementById('upiAmount').textContent = booking.service_price;
+
+                    // If salon has UPI ID, show it
+                    if (booking.salon_upi_id) {
+                        document.getElementById('upiIdDisplay').style.display = 'block';
+                        document.getElementById('upiId').textContent = booking.salon_upi_id;
+
+                        // Generate UPI deep link
+                        const upiLink = `upi://pay?pa=${booking.salon_upi_id}&pn=${encodeURIComponent(booking.salon_name)}&am=${booking.service_price}&cu=INR&tn=Booking%20${booking.id}`;
+                        document.getElementById('upiLink').href = upiLink;
+                        document.getElementById('upiLink').style.display = 'inline-block';
+
+                        // Generate QR code using a free API
+                        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}`;
+                        const qrImage = document.getElementById('qrImage');
+                        qrImage.src = qrUrl;
+                        qrImage.style.display = 'block';
+                        document.getElementById('qrFallback').style.display = 'none';
+                    }
+                } else {
+                    document.getElementById('paymentCash').style.display = 'flex';
+                    document.getElementById('paymentUPI').style.display = 'none';
+                    document.getElementById('payAmount').textContent = booking.service_price;
+                }
+            }
+
+            function formatDate(dateStr) {
+                const date = new Date(dateStr);
+                return date.toLocaleDateString('en-IN', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            }
+
+            function formatTime(timeStr) {
+                const [hours, minutes] = timeStr.split(':');
+                const hour = parseInt(hours);
+                const ampm = hour >= 12 ? 'PM' : 'AM';
+                const displayHour = hour % 12 || 12;
+                return `${displayHour}:${minutes} ${ampm}`;
+            }
+        });
+    </script>
+
+    <style>
+        .upi-payment {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 24px 0;
+            text-align: center;
+        }
+
+        .upi-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .upi-qr {
+            margin: 20px auto;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .qr-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qr-fallback {
+            text-align: center;
+            color: #333;
+        }
+
+        .qr-icon {
+            font-size: 3rem;
+            margin-bottom: 8px;
+        }
+
+        .qr-fallback p {
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .upi-details {
+            margin-top: 16px;
+        }
+
+        .upi-details p {
+            color: var(--text-secondary);
+            margin: 8px 0;
+        }
+
+        .upi-details strong {
+            color: var(--text-primary);
+        }
+
+        .btn-upi {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            margin-top: 12px;
+        }
+
+        .btn-upi:hover {
+            background: linear-gradient(135deg, #43A047, #1B5E20);
+        }
+
+        .upi-note {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+    </style>
+</body>
+
+</html>

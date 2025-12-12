@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - BOOK YOUR STYLE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-main">BOOK YOUR STYLE</span>
+                <span class="logo-tagline">Admin Panel</span>
+            </a>
+            <nav class="nav">
+                <span class="nav-link" style="cursor: default;">Admin</span>
+                <button id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <main class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Admin Dashboard</h1>
+                <p class="dashboard-subtitle">Monitor all salons and bookings</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <div class="icon">💈</div>
+                    <div class="number" id="statSalons">0</div>
+                    <div class="label">Total Salons</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="icon">📝</div>
+                    <div class="number" id="statBookings">0</div>
+                    <div class="label">Total Bookings</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="icon">👥</div>
+                    <div class="number" id="statUsers">0</div>
+                    <div class="label">Total Users</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="icon">📅</div>
+                    <div class="number" id="statToday">0</div>
+                    <div class="label">Today's Bookings</div>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <div id="loadingState" class="loading">
+                <div class="spinner"></div>
+            </div>
+
+            <div id="adminContent" style="display: none;">
+                <!-- Salons Section -->
+                <div class="glass-card" style="padding: 24px; margin-bottom: 30px;">
+                    <h2 class="section-title">Registered Salons</h2>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table" id="salonsTable">
+                            <thead>
+                                <tr>
+                                    <th>Salon</th>
+                                    <th>City</th>
+                                    <th>Owner</th>
+                                    <th>Rating</th>
+                                    <th>Bookings</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recent Bookings -->
+                <div class="glass-card" style="padding: 24px;">
+                    <h2 class="section-title">Recent Bookings</h2>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table" id="bookingsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer</th>
+                                    <th>Salon</th>
+                                    <th>Service</th>
+                                    <th>Date & Time</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>

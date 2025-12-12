@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard - BOOK YOUR STYLE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-main">BOOK YOUR STYLE</span>
+                <span class="logo-tagline">Owner Dashboard</span>
+            </a>
+            <nav class="nav">
+                <span id="salonName" class="nav-link" style="cursor: default;"></span>
+                <button id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <main class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Welcome, <span id="ownerName">Owner</span></h1>
+                <p class="dashboard-subtitle">Manage your salon bookings and appointments</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <div class="icon">📅</div>
+                    <div class="number" id="statToday">0</div>
+                    <div class="label">Today's Bookings</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="icon">⏳</div>
+                    <div class="number" id="statPending">0</div>
+                    <div class="label">Pending</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="icon">✅</div>
+                    <div class="number" id="statConfirmed">0</div>
+                    <div class="label">Confirmed</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="icon">🎉</div>
+                    <div class="number" id="statCompleted">0</div>
+                    <div class="label">Completed</div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-bar">
+                <div class="form-group">
+                    <label class="form-label">Filter by Status</label>
+                    <select id="statusFilter" class="form-select">
+                        <option value="all">All Bookings</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Filter by Date</label>
+                    <input type="date" id="dateFilter" class="form-input">
+                </div>
+            </div>
+
+            <!-- Bookings List -->
+            <h2 class="section-title">Bookings</h2>
+
+            <div id="loadingState" class="loading">
+                <div class="spinner"></div>
+            </div>
+
+            <div id="bookingsList" class="bookings-list" style="display: none;"></div>
+
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <div class="icon">📋</div>
+                <h3>No bookings found</h3>
+                <p>Bookings will appear here when customers make appointments.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/owner.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find and book salons in your city - Book Your Style">
+    <title>Find Salons - BOOK YOUR STYLE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-main">BOOK YOUR STYLE</span>
+                <span class="logo-tagline">Tap. Book. Style.</span>
+            </a>
+            <nav class="nav">
+                <a href="/services.html" class="nav-link">Services</a>
+                <a href="/salons.html" class="nav-link active">Salons</a>
+                <a href="/login.html" class="nav-link" id="authLink">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Service Filter Banner (shown when filtering by service) -->
+    <div id="serviceFilterBanner" class="service-filter-banner" style="display: none;">
+        <div class="container">
+            <span>Showing salons for: <strong id="serviceFilterName"></strong></span>
+            <button onclick="clearServiceFilter()" class="clear-filter-btn">✕ Clear</button>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Find Your Perfect Salon</h1>
+            <p>Browse salons by location and service type. Book your appointment in seconds.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Filters -->
+        <div class="filter-bar">
+            <div class="form-group">
+                <label class="form-label">City</label>
+                <select id="cityFilter" class="form-select">
+                    <option value="all">All Cities</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Locality</label>
+                <select id="localityFilter" class="form-select">
+                    <option value="all">All Localities</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Service Type</label>
+                <select id="categoryFilter" class="form-select">
+                    <option value="all">All Services</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Search</label>
+                <input type="text" id="searchInput" class="form-input" placeholder="Search salons...">
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Salon Grid -->
+        <div id="salonGrid" class="salon-grid" style="display: none;"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="icon">🔍</div>
+            <h3>No salons found</h3>
+            <p>Try adjusting your filters or search query.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 Book Your Style. Made for India's growing cities.</p>
+        </div>
+    </footer>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/salons.js"></script>
+
+    <style>
+        .service-filter-banner {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 12px 0;
+        }
+
+        .service-filter-banner .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .service-filter-banner span {
+            color: white;
+            font-size: 0.9375rem;
+        }
+
+        .clear-filter-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            padding: 6px 14px;
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .clear-filter-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</body>
+
+</html>

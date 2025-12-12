@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Book Your Style - Salon booking app for Tier 2-3 Indian cities. Discover salons, compare prices, and book appointments instantly.">
+    <title>BOOK YOUR STYLE - Tap. Book. Style.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-main">BOOK YOUR STYLE</span>
+                <span class="logo-tagline">Tap. Book. Style.</span>
+            </a>
+            <nav class="nav">
+                <a href="/services.html" class="nav-link">Services</a>
+                <a href="/salons.html" class="nav-link">Salons</a>
+                <a href="/login.html" class="nav-link" id="authLink">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>✨</span>
+                    <span>For Tier 2-3 Cities</span>
+                </div>
+                <h1>Skip the Wait,<br><span>Book Your Style</span></h1>
+                <p class="hero-text">
+                    No more long queues or phone calls. Discover salons near you, compare ratings and prices,
+                    and book your perfect time slot in seconds.
+                </p>
+                <div class="hero-cta">
+                    <a href="/services.html" class="btn btn-primary btn-lg">
+                        <span>✂️</span> Browse Services
+                    </a>
+                    <a href="/salons.html" class="btn btn-secondary btn-lg">
+                        <span>📍</span> Find Salons
+                    </a>
+                </div>
+
+                <!-- Quick Service Buttons -->
+                <div class="quick-services">
+                    <p class="quick-label">Popular Services:</p>
+                    <div class="quick-buttons">
+                        <a href="/salons.html?service=haircut" class="quick-btn">✂️ Haircut</a>
+                        <a href="/salons.html?service=facial" class="quick-btn">💆 Facial</a>
+                        <a href="/salons.html?service=beard" class="quick-btn">🪒 Beard Trim</a>
+                        <a href="/salons.html?service=spa" class="quick-btn">🧖 Spa</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features">
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Discover</h3>
+                    <p>Find the best salons in your city with ratings, reviews, and real pricing.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Book Instantly</h3>
+                    <p>Pick your service, choose a time slot, and confirm - all in under a minute.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Pay Your Way</h3>
+                    <p>Pay via UPI or cash at the salon. No advance payment required.</p>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="how-it-works">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <h4>Choose Service</h4>
+                        <p>Select what you need - haircut, facial, spa, or more</p>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <h4>Pick Salon</h4>
+                        <p>Find nearby salons offering your service</p>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <h4>Book Slot</h4>
+                        <p>Choose a convenient time and confirm</p>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step">
+                        <div class="step-num">4</div>
+                        <h4>Get Styled</h4>
+                        <p>Visit the salon and get your service done!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 Book Your Style. Made for India's growing cities.</p>
+        </div>
+    </footer>
+
+    <script src="/js/api.js"></script>
+    <script>
+        // Update auth link based on login status
+        document.addEventListener('DOMContentLoaded', () => {
+            const authLink = document.getElementById('authLink');
+            const user = getUser();
+
+            if (user) {
+                authLink.textContent = user.name.split(' ')[0];
+                authLink.href = user.role === 'admin' ? '/admin.html' :
+                    user.role === 'salon_owner' ? '/owner.html' : '/salons.html';
+            }
+        });
+    </script>
+
+    <style>
+        .quick-services {
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .quick-label {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 12px;
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .quick-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .quick-btn:hover {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .how-it-works {
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .how-it-works h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .steps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            width: 180px;
+            text-align: center;
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            margin: 0 auto 16px;
+        }
+
+        .step h4 {
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+        }
+
+        .step-arrow {
+            color: var(--primary);
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .step-arrow {
+                display: none;
+            }
+
+            .steps {
+                gap: 16px;
+            }
+
+            .step {
+                width: calc(50% - 8px);
+            }
+        }
+    </style>
+</body>
+
+</html>

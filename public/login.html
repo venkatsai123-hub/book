@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BOOK YOUR STYLE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <section class="auth-page">
+        <div class="glass-card auth-card">
+            <a href="/" class="logo"
+                style="margin-bottom: 32px; display: flex; align-items: center; justify-content: center;">
+                <span class="logo-main">BOOK YOUR STYLE</span>
+            </a>
+
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Login to manage your salon or access admin panel</p>
+
+            <div id="authError" class="auth-error"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" id="loginBtn" class="btn btn-primary" style="width: 100%; margin-top: 16px;">
+                    Login
+                </button>
+            </form>
+
+            <div style="margin-top: 24px; text-align: center;">
+                <p class="text-muted" style="font-size: 0.875rem;">
+                    New customer? <a href="/register.html" style="color: var(--primary); text-decoration: none;">Create
+                        an account</a>
+                </p>
+            </div>
+
+            <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p class="text-muted" style="font-size: 0.875rem; text-align: center;">Demo Credentials</p>
+                <div style="display: grid; gap: 8px; margin-top: 12px; font-size: 0.8125rem;">
+                    <div style="padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                        <strong>Salon Owner:</strong><br>
+                        owner1@salon.com / password123
+                    </div>
+                    <div style="padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                        <strong>Admin:</strong><br>
+                        admin@bookyourstyle.com / admin123
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if already logged in
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+            if (token && user.role) {
+                redirectByRole(user.role);
+            }
+
+            const form = document.getElementById('loginForm');
+            const errorDiv = document.getElementById('authError');
+            const loginBtn = document.getElementById('loginBtn');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+
+                loginBtn.disabled = true;
+                loginBtn.textContent = 'Logging in...';
+                errorDiv.style.display = 'none';
+
+                try {
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.error || 'Login failed');
+                    }
+
+                    // Store token and user
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+
+                    // Redirect by role
+                    redirectByRole(data.user.role);
+
+                } catch (error) {
+                    errorDiv.textContent = error.message;
+                    errorDiv.style.display = 'block';
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Login';
+                }
+            });
+
+            function redirectByRole(role) {
+                if (role === 'admin') {
+                    window.location.href = '/admin.html';
+                } else if (role === 'salon_owner') {
+                    window.location.href = '/owner.html';
+                } else {
+                    window.location.href = '/';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
